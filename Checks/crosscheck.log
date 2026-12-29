@@ -1,0 +1,15 @@
+K4 double covers at t = 1/5
+  covers: 64
+  root derivatives: 512
+  fibre comparisons: 2048
+  equal: 256
+  strict: 1792
+  twisted triangle witnesses: 768
+Cyclically reduced words through length 14
+  All commuting closures with a toggle: {8: 8, 12: 36, 14: 336}
+  displacement   length   newly closed   upper bound (7)
+  (1,)                8              2                16
+  (1,)               14            126             91616
+  (1, 2)             12              6                24
+  (1, 2)             14             42              1848
+All checks passed.

@@ -1,0 +1,9 @@
+Radial test > 1: 78765556/78515625
+Bound on the prefactor in (6), b=5: 24621875/4212
+Combined prefactor < 10^11: 57128428035
+Certified lower bound on the ratio of next-level gain to one loss at N=300: 1.95
+First-level exclusion passes the scalar test, with girth cutoff 1208
+10^(-845) < q - atanh(1/5) < 10^(-844), strictly inside (1).
+Reduced numerator/denominator lengths: 1355 1356
+Bound on the prefactor in (6), b=3: 4776/5
+All nonbacktracking radial recurrence checks through length 9 passed.

@@ -1,0 +1,11 @@
+name = "CayleyInterval"
+version = "1.0.0"
+defaultTargets = ["CayleyInterval"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "CayleyInterval"
