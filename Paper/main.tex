@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\PaperTitle}{Prescribing the Ising critical coupling on Cayley graphs}
+\newcommand{\ShortTitle}{Ising critical couplings on Cayley graphs}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={K. Hübner},
+  pdfsubject={Prescribed critical couplings on Cayley graphs},pdfkeywords={Ising model, Cayley graphs, free products, critical point, intervals, rational couplings}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\ShortTitle}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ch}{\chi^{\mathrm f}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries \PaperTitle\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{10pt}
+\begin{abstract}
+For any degree $d\ge4$ and any finite radius $R$, we construct infinite Cayley graphs whose neighbourhoods agree out to distance $R$ at every site and whose Ising critical couplings $K_c$ fill an interval of positive length. Every bond has the same ferromagnetic interaction. For $d\ge6$ the interval starts at the critical coupling of the regular tree. In one explicit example a graph of degree six has rational $K_c$, yet its balls of radius 603 agree with those of the tree and its susceptibility series agrees through order 1207 in $\tanh K$. The tree has transcendental $K_c=\tfrac12\log(3/2)$. Other graphs in the same family have algebraically independent $K_c$ and $e^{2K_c}$. We prescribe the transition by bounding the change in magnetic response when long walks become closed. Allowing the degree to vary, we realize every sufficiently small positive coupling at the least degree permitted by the tree bound.
+\end{abstract}
+
+\section{Can one prescribe a magnetic transition by choosing the graph?}
+
+Consider two ferromagnets with six neighbours per spin and the same interaction on every bond. In the first, the bonds form a tree. In the second, they form a graph with cycles so long that a survey out to distance 603 around \emph{any} site gives exactly the same tree. We construct the second graph so that its critical coupling is rational. The tree's critical coupling is transcendental.
+
+There is a physical distinction as well. At a coupling strictly between the two transitions, the tree magnetizes spontaneously while the second system does not. In this example the difference between the critical couplings lies between $10^{-845}$ and $10^{-844}$. Its significance is that we can prescribe the second value exactly, even after imposing so much local agreement.
+
+Our construction starts with a desired critical coupling and turns it into a target for the susceptibility of one part of the graph. The key is to vary that susceptibility in small steps without leaving any gaps. An uncountable set of attainable values could miss every rational number. An interval lets us choose the rational number first.
+
+\paragraph{The model.}
+At each site $x$ we put a spin $\sigma_x\in\{-1,1\}$. In a finite region $W$ with free boundary, the weight of a configuration is
+\[
+  \exp\left(K\sum_{\{x,y\}\in E(W)}\sigma_x\sigma_y+h\sum_{x\in W}\sigma_x\right).
+\]
+Each undirected internal bond occurs once. The common coupling $K=J/(k_{\mathrm B}T)$ increases as the temperature falls. At zero field a finite system has zero mean spin by symmetry. To detect spontaneous order we take the infinite-volume limit at uniform field $h>0$ and then let $h$ decrease to zero~\cite[\S2.1]{dct}. The critical coupling $K_c$ is the infimum of $K$ at which the resulting magnetization is positive.
+
+\paragraph{Which number is rational?}
+The ratio of the weights for an aligned and an opposed pair of spins on a single bond is $e^{2K}$. The Hermite--Lindemann theorem says that the exponential of any nonzero algebraic number is transcendental. The table shows why the choice of variable matters.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph of degree six & Critical coupling $K_c$ & Bond weight ratio $e^{2K_c}$\\
+\midrule
+Regular tree & $\frac12\log(3/2)$, transcendental & $3/2$, rational\\
+Graph of Section~\ref{six} & $q$ from (2), rational & $e^{2q}$, transcendental\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{Prescribing the critical coupling}
+
+A \emph{Cayley graph} has one site for each element of a group. We choose $d$ distinct generators, including the inverse of each and excluding the identity. From a site $x$ the step labelled $s$ leads to $xs$. Left translations preserve the bonds, so every site has the same surroundings. The \emph{ball of radius $R$} includes the sites reachable in at most $R$ steps and every bond between them. The starting site is its root.
+
+A \emph{word} is a list of steps. A \emph{relation} says that following the list returns to the starting site. Choosing which long words are relations allows us to vary the transition while keeping short walks unchanged. We require the generators and their inverse pairings to stay fixed as labels when the relations vary.
+
+Write $t=\tanh K$ and $t_d=1/(d-1)$. The regular tree of degree $d$ becomes critical at $t=t_d$.
+
+\begin{theorem}\label{main}
+Consider the homogeneous Ising model above on infinite simple Cayley graphs.
+\begin{enumerate}
+\item For $d\ge6$ the attainable critical couplings include an interval starting at the regular tree value. More precisely, for every positive integer $N$ with $2(3/(32/25)^4)^N>10^{11}(d-1)^5$, this interval contains
+\[
+ \left[\atanh t_d,\ \atanh t_d+\frac{t_d^{4N+4}}{72d}\right].                \tag{1}
+\]
+At $d=6$ we may take $N=300$. One graph of degree six has the rational critical coupling
+\[
+ \boxed{\displaystyle K_c=q=\frac1{5^{1208}}+
+           \sum_{j=0}^{603}\frac1{(2j+1)5^{2j+1}}.}                       \tag{2}
+\]
+\item For every $d\ge4$ and every finite radius $R$, a nondegenerate closed interval of critical couplings can be realized by bipartite graphs of degree $d$ with identical rooted balls of radius $R$. For the interval (1) these balls agree with the regular tree whenever $2R+1<4N+8$.
+\item For every sufficiently large integer $d$, all $K$ with $d-3\le\coth K\le d-1$ occur as critical couplings at degree $d$.
+\end{enumerate}
+For a computable target in any of these intervals, one can choose a group with decidable word problem. In particular there is an algorithm to decide whether any given walk returns to its starting point.
+\end{theorem}
+
+\paragraph{What local information can decide.}
+For the tree and the example (2), the finite Ising measures with free boundary on balls of radius 603 coincide under the rooted isomorphism. There is also agreement in an infinite-volume observable. The susceptibility, which measures the response to a uniform field, has the same expansion on both graphs through $t^{1207}$ (Section~\ref{local}). Increasing $N$ and taking a new rational interior point of (1) gives arbitrarily large orders of agreement. Thus no fixed finite radius or expansion order decides whether $K_c$ is rational throughout this class. Correlations in the infinite systems at a fixed positive coupling can still differ.
+
+\paragraph{How many neighbours are necessary?}
+Part 3 realizes every sufficiently small $K>0$ at degree $d=\lceil\coth K\rceil+1$. The path estimate in Section~\ref{local} excludes spontaneous magnetization whenever $(d-1)\tanh K<1$. This strict inequality persists in a neighbourhood of $K$, so it also excludes $K_c=K$. Thus the displayed choice is the least possible degree. For example, $1/k$ is attainable for every sufficiently large integer $k$. The proof gives no explicit cutoff for $k$.
+
+\subsection{The physical mechanism}
+
+Here is how the six-neighbour example works. Start with a graph $H$ of degree five. At every site attach a new copy of $H$ by a single bond. Continue outward, adding one bond at each site that has no such bond yet. Every site now has degree six, and removing any joining bond disconnects the system.
+
+A small change in magnetization is multiplied by $t$ as it crosses one joining bond. Inside the next copy of $H$, its total linear response at all the sites other than the arrival site is $\chi_H-1$, where $\chi_H$ denotes the susceptibility of $H$ alone. The subtraction excludes the site through which the signal entered. The onset of order in the full system occurs when the response passed to the next generation just reproduces the incoming signal,
+\[
+                 t(\chi_H-1)=1.
+\]
+Section~\ref{local} proves this criterion using the magnetization itself. In particular, the full system can be critical while the susceptibility of each copy is finite.
+
+Now fix the desired value of $K$. Our task is to make $\chi_H=1+1/t$ at this one coupling. Imposing a relation that closes a long walk lowers $\chi_H$ by a small amount. There are many more choices of slightly longer walks. We prove that their combined effect more than covers the change due to any single earlier decision. This is why the possible responses fill an interval. Once we have chosen $H$, varying $K$ on that fixed graph gives a strict crossing at the target.
+
+\subsection{What comes from percolation and what the Ising model requires}
+
+On spherically symmetric trees the criterion of Pemantle and Peres~\cite[Corollary 2.4]{pp} relates the transition with plus boundary to the level sizes. Varying the branching between levels generally destroys transitivity. Here we insist that every vertex play the same role.
+
+Kassabov and Pak~\cite[Theorem 1.1]{kp} constructed continua of graph parameters. Luca Blanchi~\cite[Theorem 3 and \S\S3, 6]{blanchi} obtained intervals for independent bond and site percolation, growth and connective constants. He also prescribed small Bernoulli thresholds in many quasi-isometry classes~\cite[Theorem B]{actions}. We use his choice of which translated generators commute, the four visits forced by a new commutation, the comparison with the next level of choices and the construction from graphs of several girths.
+
+The difficulty in transferring this approach is dependence. In the random-cluster representation of the Ising model each connected component contributes a factor of two to the weight. The independent percolation exploration therefore leaves open how much a new relation changes the magnetic response. Our main estimates bound this change from both sides. A lifted path gives the lower bound (5). For the upper bound (6) we differentiate the recursion for the local field and count paths up to their first changed return.
+
+\paragraph{Guide to the proofs.}
+Sections~\ref{local} and~\ref{first} give the magnetic criterion and the two bounds on a change in susceptibility. Section~\ref{six} proves part 1 of Theorem~\ref{main}, including the rational example, and part 2 for $d\ge6$. Section~\ref{small} covers the two remaining degrees in part 2. Proposition~\ref{uniform} records what these constructions give at a fixed temperature, before we impose criticality. Section~\ref{large} proves part 3. Section~\ref{arith} treats algebraic independence and explains the obstruction to prescribing the local geometry of the cubic lattice.
+
+
+\section{From the response of one piece to the transition of the whole graph}\label{local}
+Write $\tau_{ox}=\langle\sigma_o\sigma_x\rangle$ for a free zero-field correlation and $\chi=\sum_x\tau_{ox}$ for the susceptibility, including the root. In a finite system $\chi$ is the derivative of the root magnetization with respect to the uniform field at zero. All limits of finite-volume spin products used below follow from the Griffiths inequalities~\cite{gks}.
+
+\paragraph{Local control.}
+For maximum degree $b$ with $(b-1)t<1$, put $C_b=1+bt/(1-(b-1)t)$. The even-subgraph expansion bounds each distinct-site pair by the sum of $t^{|\gamma|}$ over simple paths joining the sites. Indeed remove a chosen path from a graph whose odd vertices are the two sources and bound the remaining even sum by the full denominator. There are at most $b(b-1)^{j-1}$ paths of length $j\ge1$ from the root, since none can immediately reverse a step. See also Saade, Krzakala and Zdeborov\'a~\cite[Theorem 2.2]{skz} for the matrix form of the nonbacktracking bound. Hence $\chi\le C_b$. By the Lebowitz inequality~\cite[Remark (i), p.~91]{lebowitz},
+\[
+ 0\le \partial_{K_{ij}}\tau_{ox}\le\tau_{oi}\tau_{jx}+\tau_{oj}\tau_{ix}.
+\]
+Summing over $x$ and integrating out the bonds crossing the boundary of the ball of radius $r\ge1$ gives
+\[
+ 0\le\chi-\chi_{B_r}\le
+ K b C_b\,\frac{b t ((b-1)t)^{r-1}}{1-(b-1)t}.                         \tag{3}
+\]
+Both ends of every removed bond are at distance at least $r$. Each endpoint occurs at most $b$ times. This proves effective continuity in the marked graph and $K$ on compact subintervals of this range. The same path bound gives the degree obstruction in Section 1. In finite volume the GHS inequality~\cite{ghs} bounds the root magnetization at field $h>0$ by $h$ times the zero-field susceptibility. The uniform bound $hC_b$ tends to zero with $h$.
+
+\paragraph{When the susceptibility first detects a cycle.}
+Suppose the graph is $b$-regular and has no cycle shorter than $g$. Then as $t\downarrow0$,
+\[
+  \chi=1+\sum_{j=1}^{g-1}b(b-1)^{j-1}t^j+O_{b,g}(t^g).
+\]
+The path upper bound gives one direction. For the other, work first on a finite ball of radius at least $g$. Every walk of length less than $g$ that never immediately reverses an edge is simple. In the expansion with odd vertices $o,x$, retain each such path to $x$ together with any even subgraph avoiding all vertices of the path. For each nonempty path, the contribution is its weight $t^j$ times the fraction of the even sum left after this restriction. These contributions are disjoint because the component containing $o$ recovers the path.
+
+In the even-subgraph distribution with weights proportional to $t^{|E'|}$, the probability of touching a given vertex is $O_{b,g}(t^g)$. Indeed any such configuration contains a simple cycle through that vertex. Removing the cycle leaves an even subgraph, so we can bound the probability by the sum of the cycle weights. The geometric path count bounds this sum uniformly in the ball. The fraction avoiding all vertices of the chosen path is therefore at least $1-C_{b,g}t^g$ for a fixed constant $C_{b,g}$. Passing to the free limit proves the expansion. For the graph realizing (2) we will prove a girth lower bound of $1208$, so we may take $b=6$ and $g=1208$.
+
+One can also identify the first possible correction. If $r_g$ counts oriented nonbacktracking returns of length $g$ from the root, then
+\[
+                 C_b-\chi=r_g t^g+O_{b,g}(t^{g+1}).
+\]
+Indeed a nonbacktracking walk of length $g$ that repeats a vertex must close at its last step. All others are simple. Apply the same lower estimate including these paths. Every nonempty path already carries a factor $t$, so excluding even subgraphs touching it costs only $O_{b,g}(t^{g+1})$ in total. The diagonal contribution is exactly one.
+
+\subsection{How the pieces fit together}
+Consider several Cayley graphs, called factors, with a different set of step labels for each one. Start by joining copies at one common vertex. At every other vertex add fresh copies of the missing factors and repeat. This is the Cayley graph of the \emph{free product} of the groups. An \emph{involution} is a step that undoes itself. A free involution corresponds to a two-site factor with a single bond. Adding it to $H$ gives precisely the construction of Section~1.2.
+
+In the resulting graph there is one copy of each factor through each vertex. A word alternates nonidentity elements of different factors in its unique reduced form. Thus different branches meet only at their attachment vertex. This geometry will let us tune one factor while leaving all the other ones fixed.
+
+Suppose finitely many nontrivial Cayley factors have finite continuous susceptibilities $\chi_i$ near $K$. Taking all their step labels as generators of the free product, we obtain the critical equation
+\[
+             \sum_i f_i=1,\qquad f_i=1-\chi_i^{-1}.                    \tag{4}
+\]
+We use this equation only where the sum passes strictly from below one to above one. The susceptibilities are those of the individual factors, with all the other factors removed. For the degree-five graph and one free involution this reduces to $t(\chi_H-1)=1$, as used in the introduction. For two finite transitive factors see Koz\'akov\'a~\cite[Corollary I.7 and \S V.1, (V.4)]{thesis}. In that case (4) reduces to $(\chi_1-1)(\chi_2-1)=1$.
+
+\paragraph{Below the crossing.}
+At $K=0$ the spins are independent, so we may assume $K>0$. For any finite list of factors, including infinite ones, put $A_i=\chi_i-1$. Correlations multiply at separating vertices at zero field, since both signs give equal partition sums in a free branch. Reduced words therefore give all products of the $A_i$ with consecutive indices different. The matrix $(Mv)_i=A_i\sum_{j\ne i}v_j$ satisfies $(Mf)_i-f_i=A_i(\sum_j f_j-1)$. Below the crossing take $\lambda=\max_i (Mf)_i/f_i<1$. Since all $f_i$ are positive, $A\le c f$ for some finite $c$. The vector of sums for words of $k$ factors is $M^{k-1}A\le c\lambda^{k-1}f$. The same GHS argument now gives zero spontaneous magnetization.
+
+\paragraph{Above the crossing.}
+Choose finite connected parts of the factors, each containing an edge at the root, so that $\sum f_i>1$ still holds for the finite root susceptibilities. Let $g_i(s)$ be the mean at the root when the field is zero at the root and $s$ at every other site. Then $g_i(0)=0$ and $g_i'(0)=A_i$. Orient the finite tree of pieces towards its root. Let $x_i$ be the mean sent by a branch of type $i$ to its attachment vertex when the field at that vertex alone is omitted. At depth zero set all messages to zero. Increasing the available depth by one applies the increasing map
+\[
+        x_i^{\rm new}=g_i\left(h+\sum_{j\ne i}\atanh x_j\right).
+\]
+Indeed each incoming piece multiplies the weight at the attachment spin $\sigma$ by a constant times $1+x_j\sigma$. We count the field at each attachment site in the parent piece, exactly once. At $h=0$ the derivative at the zero vector is $M$. Consequently for some $\epsilon,\eta>0$ the map sends $s f$ above $(1+\eta)s f$ for $0<s\le\epsilon$. At any positive field the first iterate from zero dominates some positive multiple of $f$. Iteration reaches $\epsilon f$ or higher at a finite depth that may depend on $h$. Restoring the omitted field at the final root can only increase the mean. These pieces are subgraphs of the free product, so Griffiths gives a strictly positive lower bound independent of $h$ after exhaustion. This proves (4) by monotonicity on either side. We need no assertion about the magnetization at equality. A free involution contributes $t/(1+t)$ to (4). A regular tree of degree $b$ contributes $bt/(1+t)$ in its convergence range.
+
+\subsection{Why closing a path can lower the response}
+
+A \emph{cover} sends each site in $X$ to a site in $Y$ and maps its labelled neighbours bijectively to the labelled neighbours there. The sites above a given site form its \emph{fibre}. A walk that closes in $Y$ can end at another site of the starting fibre when lifted to $X$. Correlation with this extra site will pay for the entire lower bound below.
+
+Let $X\to Y$ be a cover of connected graphs of maximum degree $b$. Suppose a walk of length $l$ from $o$ back to $o$ in $Y$ lifts from $x$ to a different point of the same fibre in $X$. For $0<t<1/(b-1)$ we have
+\[
+                     \chi_X-\chi_Y\ge t^l.                             \tag{5}
+\]
+Here the roots are $x$ and $o$, respectively. We write $\tau^Z$ for the free correlation in a subgraph $Z$.
+
+Watanabe~\cite[\S\S6.2--6.3, Theorem 6.7 and Corollary 6.8]{watanabe} gives a switching argument for finite covers. We explain how to restrict the exploration to finitely many lifts even when the covering has infinite fibres. Take a finite connected $W\subset Y$ containing the walk. Form $Z$ from the lift of this walk starting at $x$ together with the lifts from $x$ of all simple paths in $W$ starting at $o$. This is a finite subgraph of $X$. For $v\ne o$ we claim
+\[
+                      \sum_{y\in Z:\,y\mapsto v} \tau^Z_{xy}\ge \tau^W_{ov}.
+\]
+
+Expand the bond exponentials in nonnegative integer multiplicities. Spin summation restricts the odd-degree vertices to the two sources in a correlation numerator and to the empty set in its denominator. In the product of the two expansions fix the total $N_e$ over each base edge and all its copies in $Z$. Assign $N_e$ distinct labels among those edges. Each assignment then has weight $\prod_e K^{N_e}/N_e!$ by the multinomial identity.
+
+Start with sources $o,v$ downstairs and none upstairs. Explore from $o$ with representative $x$, processing discovered vertices and their incident edges in fixed order. Skip edges to known vertices. For a test to an unknown vertex, the lift from the current representative exists because the discovery path extended by the edge is simple. Discover that vertex with this lifted representative exactly when the base edge or this lift carries a label. The base support joins its two sources, so $v$ is reached.
+
+On the discovery path to $v$ move the least label in each tested pair to the other edge of the pair. This removes the lower sources and creates sources $x,y$ above. Every base edge was tested at most once and the unions of the tested label sets are unchanged. At each step of the replay the discovered vertices and their representatives agree by induction, so the same pair is tested. This recovers the path and reverses the moves. This injection proves the claim upon dividing by both sourceless sums.
+
+The fibre over $o$ supplies the diagonal and the extra lifted endpoint, whose correlation is at least $t^l$ by loop erasure and Griffiths. Use $\chi_X\ge\chi_Z$ and exhaust $Y$ by $W$.
+
+This argument accounts for the direction of the change even for an infinite cover. Appendix~\ref{twosheet} gives a second proof for the group quotients used here. That proof also explains the two comparisons checked in the Lean companion.
+
+\section{How much can one new relation change the susceptibility?}\label{first}
+The witness in (5) accounts for one return. To bound the entire effect from above we must also control the longer walks affected by that relation, uniformly in all other relations. For this upper bound we require $X\to Y$ to come from a quotient of groups with the same symmetric generator labels. The quotient maps the $b$ generators bijectively to those of the image, so it is a cover. Let $a_\ell$ count cyclically reduced words of length $\ell$ closing in $Y$ but not in $X$. Here cyclically reduced means no consecutive inverse labels, including across the cyclic join. For $b\ge3$ and $0<t<1/(b-1)$ we claim
+\[
+  |\chi_X-\chi_Y|
+  \le \frac{2C_b(1+2bK)b}{(b-1)(1-(b-1)t)^2}\,
+       \frac1t\sum_{\ell\ge1}\ell a_\ell t^\ell .                  \tag{6}
+\]
+
+\subsection{Following the response along a path}
+Work on finite induced balls of radius at least $J+1$. For a vertex in the recursion let $H$ be half the logarithm of its ratio of plus and minus partition sums, with the original field $h$ and shifts from deleted vertices. Delete the vertex, order its remaining neighbours by generator, and telescope their shifts from $-K$ to $K$ one at a time. This gives the exact recursion, using the pinned-spin recursion of Weitz as given by Liu, Sinclair and Srivastava~\cite[Lemma 2.1]{lss},
+\[
+ H=h+\text{inherited shift}+\sum_i g(H_i),\qquad
+ g(s)=\tfrac12\log\frac{\cosh(s+K)}{\cosh(s-K)}.
+\]
+At step $i$ the earlier neighbours have shift $+K$, later ones $-K$, and neighbour $i$ has zero new shift in its subproblem. Nodes are simple paths. A labelled edge from the endpoint to a strict ancestor other than its parent supplies a fixed signed shift determined by the order at that ancestor. In particular the labelled adjacencies between path vertices determine all the inherited shifts and missing children at depths below the truncation.
+
+At $h=0$ put $D=\partial_h H$. We have $|H|\le bK$, $|D|\le C_b$, $|g'|\le t$ and $|g''|\le2t$. The first two bounds count the available neighbours and sum the path derivatives. For the last two use $g'=\sinh(2K)/(2\cosh(s+K)\cosh(s-K))$ and differentiate. At the root $H=0$ by spin reversal, so $D$ is the susceptibility.
+
+Follow common paths to depth $J$, stopping earlier at the first discrepancy in the lists of labelled edges to ancestors. Up to each stop the children and shifts agree. At common interior nodes,
+\[
+ |\Delta H|\le t\sum_i|\Delta H_i|,\qquad
+ |\Delta D|\le t\sum_i(|\Delta D_i|+2C_b|\Delta H_i|).
+\]
+Along a path of length $k$, the two error bounds propagate by the triangular matrix
+\[
+  t^k\begin{pmatrix}1&0\\2C_b k&1\end{pmatrix}
+  =\left[t\begin{pmatrix}1&0\\2C_b&1\end{pmatrix}\right]^k.
+\]
+At a stop, the two errors are at most $2bK$ and $2C_b$. Thus a stop at depth $k$ contributes at most $2C_b(1+2bKk)t^k$ to the derivative error. The total depth-$J$ remainder tends to zero by the nonbacktracking count $b(b-1)^{J-1}$. This argument takes derivatives only on finite graphs.
+
+Any earlier stop has an edge to an ancestor in $Y$ that fails to return to its lift in $X$. The reverse discrepancy is impossible by projection. If the ancestor has depth $j$, the suffix and this edge give a simple cycle of length $\ell=k-j+1$, hence a cyclically reduced word counted by $a_\ell$. Left translation takes the start of this suffix to the identity without changing its labels or the return test in either group. This explains why we asked for a Cayley quotient. The stem has at most $b(b-1)^{j-1}$ choices, also an upper bound for $j=0$. The stem and cycle word determine the path. Since $k+1=j+\ell\le(j+1)\ell$, the stem costs at most
+\[
+ \frac b{b-1}\sum_{j\ge0}(j+1)((b-1)t)^j
+ =\frac{b}{(b-1)(1-(b-1)t)^2}.
+\]
+The power $t^{\ell-1}$ remains because the closing edge is detected before traversal. First let the ball radii tend to infinity at fixed $J$, using (3). Letting $J$ tend to infinity now gives (6).
+
+\subsection{Why the choices leave no gaps}
+We use the interval argument of Blanchi~\cite[\S3.3]{speed}. Arrange countably many yes-or-no choices in finite levels. Suppose a continuous real function of the choices increases strictly when any single answer changes from no to yes. Uniformly over the other answers, let $L_n$ and $U_n$ bound the change due to any one decision at level $n$ from below and above, and let $p_n$ count the decisions at that level. We will verify
+\[
+                        p_{n+1}L_{n+1}>U_n .
+\]
+In words, all decisions at the next level together outweigh any one decision at the current level.
+
+After any initial answers, let $a$ and $d'$ be the values obtained by completing with all no and all yes respectively. These are bounds for every completion by continuity. The two possible next answers give intervals $[a,b']$ and $[c',d']$. We have $c'<b'$ because even one whole later level more than compensates for changing this answer. Hence each $x\in[a,d']$ lies in at least one child interval. Continuing gives an infinite sequence of answers. By uniform continuity on the compact space of sequences, the lengths of its intervals tend to zero. This proves attainment. Negating the function treats decreasing responses.
+
+If $x$ and the endpoints are computable, test $x<b'$ and $x>c'$ in parallel with progressively finer rational enclosures. At least one test succeeds, even at an outer endpoint, and the certified choice preserves membership. For a strictly interior target one can instead test strict inclusion in each child, since the overlap is strict and both intervals have positive length. We use this latter rule to specify a particular graph in (2).
+
+\section{An interval at the tree value and a rational example}\label{six}
+We first build the degree-five factor $H$ required in Section~1.2. Four instructions move a walker on a four-regular tree. A fifth instruction records a toggle at the current position. A site of $H$ records both the position on the tree and the history of toggles, subject to the cancellation rules below. The Ising spins live on $H$.
+
+Two consecutive toggles at the same position cancel. For certain pairs of positions we allow the two toggles to exchange places in the history. For example, the record $ABAB$ can then be rearranged to $AABB$ and erased. Without this permission the record survives. Each decision applies to all translates of a pair. When the positions are $n$ steps apart, the walker can create $ABAB$ and return to the start in $4n+4$ instructions. We will show that every return newly allowed by this decision requires at least that many instructions.
+
+Formally, use the graph product in Blanchi~\cite[\S3]{blanchi}. Let $P$ be the free product of $m$ involutions with its regular tree marking. Choose a set $E$ of nonempty reduced words up to inversion. Introduce a lamp involution $u_x$ at each $x\in P$ and impose precisely
+\[
+               [u_x,u_{xw}]=1 \qquad (x\in P,\ w\in E)
+\]
+in addition to their squares being one. Form the semidirect product with $P$ acting by left translation. The $m$ moves and the toggle $u_1$ generate a bipartite graph $H_E$ of degree $b=m+1$. Every relation has even length, and the empty choice gives the regular tree by reading the reduced toggles.
+
+\subsection{The shortest walk affected by a new rule}
+We first verify that the stated cancellation rules are complete. Suppose a nonempty lamp word admits no cancellation after any allowed swaps. On its finite set of letters take the associative algebra over $\F_2$ with variables $x_i$ commuting for the specified pairs, $x_i^2=0$, truncated above the word length. Send each lamp to $1+x_i$ and other lamps to one. The top word is nonzero. Indeed before killing squares the monomials have basis the classes under adjacent commuting swaps, and the square ideal is spanned by classes admitting adjacent equal letters. The nonconstant ideal is nilpotent, so one plus that ideal is a finite $2$-group. The image of the word thus differs from one. This proves the reduction rule and the residual property used in Appendix~\ref{twosheet}, using a product of finitely many separating maps. The kernel of adding a commutation lies inside the lamp group. See also Berlai and Ferov~\cite[Corollary 4.5]{bf} for the general residual property.
+
+Adding one displacement $w$ of length $n$ identifies the endpoints of the commutator $[u_1,w u_1 w^{-1}]$, of length $L=4n+4$. It was nontrivial by retraction to the two lamps. Thus $\chi$ decreases by at least $t^L$. Any newly trivial word has four alternating toggles at $x,xw,x,xw$ in cyclic order. Indeed pair the cancelled occurrences. Crossing pairs must commute, and if no crossing used the added commutation, deleting innermost surviving pairs would already work before the change. Each trip between the two positions costs at least $n$ moves. The same proof for several added commutations needs only one crossing that uses a new pair. It works even for an infinite list, since each word involves finitely many lamps. Consequently the word problem for words of length $k$ uses only decisions with $4n+4\le k$. A radius-$R$ ball, including all its internal edges, needs word tests only up to length $2R+1$. This is the four-visit argument of~\cite[\S3]{blanchi}.
+
+\subsection{Counting the longer walks}
+Take $m=4$. For a fixed starting position, let $G_n(z)$ count nonbacktracking label strings that end at a specified position at distance $n$, with weight $z$ per letter. A toggle leaves the position fixed. If $A$ is adjacency on the four-regular tree and $B=A+I$, the counting matrices are $I,B,B^2-5I$, then $P_j=BP_{j-1}-4P_{j-2}$. The subtraction removes immediate reversals, including two toggles. After a nonempty prefix the first step of a reversal pair has four choices, since it must differ from the last label in the prefix. Hence their sum with weights $z^j$ is
+\[
+ (1-z^2)\big[(1-z+4z^2)I-zA\big]^{-1}.
+\]
+For $0<z<1/4$ this series converges absolutely by row sums. With $a=1-z+4z^2$, the root equation is $aG_0=1-z^2+4zG_1$, while for $n\ge1$ we have $aG_n=z(G_{n-1}+3G_{n+1})$. Substituting a geometric sequence gives
+\[
+     G_n(z)=\frac{(1-z^2)\rho^n}{a-4z\rho},\qquad
+           \rho=\frac{2z}{a+\sqrt{a^2-12z^2}} .
+\]
+The smaller root gives the summable solution on the spheres of the tree. Equivalently, two bounded solutions would have a difference of supremum norm $M$ satisfying $aM\le4zM$, impossible for $M>0$ since $a-4z=(1-z)(1-4z)>0$. After rotating to a marked toggle and translating the positions, each of the four intervening strings is counted by $G_n$. Ignoring restrictions across joins and allowing both orientations gives
+\[
+                    a_\ell\le 2\ell [z^\ell] z^4 G_n(z)^4.              \tag{7}
+\]
+There is no factor for the location of the first toggle. A label string fixes its walk from the identity.
+
+
+For $t\le11/50$ put $c=201/200$, $z=ct$ and $r=32/25$. Then $G_n(z)\le2(rt)^n$. To check this, write $v=r/c$. The expression
+\[
+           v(1-z+(4-3v)z^2)
+\]
+is decreasing on this interval and exceeds one at $z=c\,11/50$. Testing the quadratic for $\rho$ at $vz$ gives $\rho\le vz$. Also $a-4vz^2>1/2$. The coefficient preceding $1/t$ in (6) is below $7000$ by $K\le t/(1-t^2)$.
+
+To sum (7), the reason for evaluating at the slightly larger $z$ is to absorb two factors of $\ell$. One comes from the derivative in (6) and one from rotating the word. Indeed $\ell c^{-\ell/2}\le\sum_{j\ge0}c^{-j/2}<500$, so
+\[
+  \sum_{\ell\ge1}\ell a_\ell t^\ell
+   \le 2\cdot250000\,z^4 G_n(z)^4.
+\]
+Together with (5) and (6) this gives, uniformly in the other decisions,
+\[
+              t^{4n+4}\le\chi_{\rm before}-\chi_{\rm after}
+              \le 10^{11}t^{4n+3}r^{4n}.                            \tag{8}
+\]
+Indeed $7000\cdot 2\cdot 250000\cdot 16c^4<10^{11}$.
+
+\subsection{Reaching the tree endpoint}
+Add $d-5$ free involutions to $H_E$ by free product. Allow all commutations at lengths $n\ge N$ as independent choices, initially imposing none. For each fixed $t_d\le t\le11/50$, the following level has at least $2\cdot3^n$ choices, since inversion has orbits of size at most two. Applying (8) to the next level and to the present one gives
+\[
+   p_{n+1} L_{n+1}\ \ge\ 2\cdot 3^n t^{4n+8}
+   \ >\ 10^{11}t^{4n+3}r^{4n}\ \ge\ U_n .
+\]
+The strict inequality follows from the choice of $N$ and $t\ge1/(d-1)$. Thus the possible values of $\chi$ fill an interval, and so do the values of $f=1-1/\chi$. The word-length cutoff in Section~\ref{six}.1 and the ball estimate (3) give the continuity needed for this step.
+
+It remains to show that this interval contains the response required for criticality. Write $a=t_d$, $L=4N+4$ and $K_0=\atanh a$. For $K$ in (1), the derivative of $\tanh$ is at most one, so
+\[
+  a\le t\le a+\frac{a^L}{72d}\le\frac{21}{100}.
+\]
+The five-generator tree has susceptibility $C=(1+t)/(1-4t)\le8$. Inserting the $d-5$ free involutions in (4) shows that the required susceptibility of the five-generator factor is $Y=(1+t)/((d-5)t)$. At $K_0$ these values agree. Throughout (1) we have $0<Y\le C$ and
+\[
+  C-Y=\frac{CY}{1+t}\big((d-1)t-1\big)
+  \le \frac{64}{72}\,t^L<t^L .
+\]
+Here $(d-1)t-1=(d-1)(t-a)\le a^L/72$. By (8) even the first commutation lowers the susceptibility by at least $t^L$. Thus the extreme choices bracket $Y$, and strict overlap supplies a set of commutations giving $Y$ exactly. For that fixed graph the sum in (4) increases strictly because at least one free involution remains. This proves the interval assertion in part 1.
+
+\paragraph{How long are the first possible cycles?}
+In fact the whole first level of commutations must be omitted for any target in (1). A single length-$N$ commutation would lower $C$ by at least $t^{4N+4}$, already more than $C-Y$. Further commutations can only decrease the response. Every retained commutation therefore has length at least $N+1$, so every nonempty reduced relation has length at least $4N+8$. A reduced relation in the free product cannot be shorter, by normal form. All balls with $2R+1<4N+8$ consequently agree with those of the regular tree. For $N=300$ this gives $R=603$ and agreement of the susceptibility expansions through order $1207$ by Section~\ref{local}.
+
+\subsection{Specifying the graph for the rational target}
+At degree six, $N=300$ satisfies the integer test in Theorem~\ref{main}. The omitted tail of the series for $\atanh(1/5)$ in (2) is positive and at most
+\[
+             \frac{5^{-1209}}{1-1/25}<5^{-1208}.
+\]
+It follows that $0<q-K_0<5^{-1208}<5^{-1204}/432$. The omitted tail is at most $(5/24)5^{-1208}$, so even the distance from the tree value lies between $10^{-845}$ and $10^{-844}$. This small difference explains why a decimal estimate would be a poor way to identify the example.
+
+To specify the graph uniquely, order words by length and then lexicographically in the four move labels, using the lesser of each inverse pair. At $t=\tanh q$ the required susceptibility of $H_E$ is $1+1/t$ by (4). For each new decision we compare the target with the two extreme completions of each child. Start a fresh sequence of rounds $s=1,2,\ldots$ for each decision.
+\begin{enumerate}
+\item In round $s$, bound $e^{2q}$ below by its Taylor sum through order $s$ and above by adding the first omitted term divided by $1-2q/(s+2)$. Transform these bounds to bounds on $t$ and intersect with $[1/5,11/50]$. \item Bound each susceptibility below by the free radius-$s$ ball at the lower endpoint and above by that ball at the upper endpoint plus (3) with $t=11/50$ and $K$ replaced by $t/(1-t^2)$. Use exact rational even-subgraph sums. If $[t_-,t_+]$ is the resulting interval for $t$, use $[1+1/t_+,1+1/t_-]$ for the target.
+
+\item At the first round in which a child's two ranges lie strictly on opposite sides of the target range choose that child, preferring omission on a tie.
+\end{enumerate}
+This gives a terminating algorithm for each requested decision. Only finitely many decisions enter the test of any word. Thus (2) specifies the graph algorithmically. This proves part 1 and, because $N$ can be arbitrarily large, part 2 for $d\ge6$.
+
+\section{How to keep the variable factor at degree three}\label{small}
+
+For degrees four and five the five-generator factor leaves no room for even one more generator. We encode a choice by travelling around a long cycle. The construction uses central commutators as in the Hall-type examples discussed by Erschler and Zheng~\cite[Example 3.1]{ez} and in Blanchi's speed construction~\cite[\S3]{speed}. Here one central coordinate records each selected orbit of pairs of cycles. The degree-six example is independent of this construction.
+
+Picture a tree whose vertices have been replaced by cycles of length 24. Mark one edge of each cycle. Every crossing of a marked edge records the name of the cycle. First keep only the parity of the number of occurrences of each name. For selected pairs of cycles, also record the parity of the number of times one name occurs before the other, summed over all translates of the pair. Thus we can distinguish $ABAB$ from $AABB$ even though both have even counts. Retaining an extra piece of information separates two endpoints that were previously identified. It \emph{raises} the susceptibility, reversing the direction of the change in Section~\ref{six}.
+
+\subsection{The cycles and their commutators}
+Let $m=24$ and use right multiplication by $b,b^{-1},a$ in
+\[
+ F=\langle b\rangle * C_2,\qquad P=C_m*C_2,\qquad J=\ker(F\to P),
+\]
+where $b$ has infinite order in $F$, and $a$ generates the second factor. Write $H=\langle b\rangle$ in $P$. The cosets $A\in P/H$ are $m$-cycles joined by single $a$-bridges in a tree pattern. A nonbacktracking circuit after contraction would contradict free-product normal form. Delete one positively oriented edge in each cycle, meaning its underlying undirected edge with positive orientation remembered. This leaves a spanning tree. Reduced words of $F$ projecting to the identity are reduced based loops in this graph before deletion. Consequently $J$ is free on the loops $h_A$ given by the deleted edges and the tree paths to and from their ends. Inserting those tree paths reads any loop as the signed list of deleted edges it crosses, in order.
+
+Let $S$ select orbits of unordered pairs of different cycles under simultaneous left translation by $P$. Give $J$ the quotient generated by involutions $u_A$ subject to the following explicit multiplication. A state consists of finitely supported binary vectors $f$ on cycles and $c$ on selected orbits. Set
+\[
+ (f,c)(g,e)=(f+g,c+e+\omega(f,g)),\qquad
+ \omega_\lambda(f,g)=\sum_{A>B,\ \{A,B\}\in\lambda} f(A)g(B)
+ \quad\text{in }\F_2 .
+\]
+Use any computable total order on cycles. For instance, if $A>B$ and their orbit is selected, the record $ABAB$ has three occurrences of an $A$ before a $B$, whereas $AABB$ has four. Both records have zero first coordinate, but they differ in the indicated central coordinate. Bilinearity gives associativity. Map $h_A$ to $u_A=(\delta_A,0)$. Commuting $u_A$ past $u_B$ changes exactly the bit of their orbit when retained. This proves surjectivity.
+
+To obtain a Cayley graph we need the same return test at every site. Equivalently, the kernel $N_S$ of this map on $J$ must be normal in $F$. To see why this holds, note that conjugation by $g\in F$ sends $h_A$ to a conjugate in $J$ of $h_{\bar g A}$, where $\bar g$ denotes projection. The translated cycle has the same orientation and the two paths leading to it differ by a based loop. Hence in the quotient each generator acquires at most a central sign of order two besides the permutation. These signs cancel in any word with even multiplicity of each generator. For such a word, inversion parity between two labels is independent of which label is considered larger, since their multiplicities have even product. The permutation preserves the orbit of each pair. A word mapping to the identity therefore still maps to the identity, proving normality.
+
+The Cayley graph $L_S$ of $F/N_S$ covers the graph of $P$. It is simple, infinite and bipartite since $m$ is even. Each additional retained orbit gives a double cover. For $r\ge1$ use the orbits of $\{H,wH\}$ where
+\[
+         w=a b^{s_1}a\cdots b^{s_r}a,\qquad s_i=\pm1,\qquad n=2r+1.
+\]
+Double cosets $HwH$ distinguish these words by normal form. Inversion identifies at most two, giving at least $2^{r-1}$ decisions at level $r$. Omit every unlisted orbit. Computing cosets, selecting deleted edges by normal form, and testing double cosets up to inversion are finite algorithms.
+
+The word $[b^m,w b^m w^{-1}]$ detects the orbit bit. The two loops are conjugates in $J$ of their respective basis elements, so their commutator is unchanged by the central signs. By (5) the susceptibility increases by at least $t^{4(n+m)}=t^{8r+100}$.
+
+\subsection{Counting the four traversals}
+A word distinguishing the two graphs projects to a loop in $P$ with even multiplicities of each deleted-edge label and odd inversion parity for at least one pair in the chosen orbit. Four occurrences of these two labels must alternate cyclically. Otherwise, after erasing other labels, each has at most one cyclic run and the inversion parity is even. Rotating and translating, we obtain visits to $H,wH,H,wH,H$ in that order. The deleted edges need not be preserved by translation. Only visits to the corresponding cycles are used.
+
+Let $T(z)$ count nonbacktracking walks from anywhere in $H$ to anywhere in $wH$. Each cyclically reduced distinguishing word is counted after a rotation by four successive pieces of this kind or their reversals. Thus $a_\ell\le\ell[z^\ell]T(z)^4$. One can rotate to the start in the cycle that maps to $H$ under a translation sending the pair to the specified pair. The labels of the pieces and the rotation index recover the word.
+
+Split a traversal at the first crossings of the $r+1$ required bridges in the contracted tree. The initial piece starts at any of $m$ sites and has total weight at most $mC_3(z)$. The final piece starts at the fixed endpoint of the last bridge and costs at most $C_3(z)$. Between consecutive prescribed bridges the endpoints are fixed adjacent sites of a cycle. The direct step costs $z$. Every other nonbacktracking walk joining them has length at least $m-1$ by girth. Hence
+\[
+ T(z)\le mC_3(z)^2 z^{2r+1}(1+\delta(z))^r,\qquad
+ \delta(z)=\frac{3(2z)^{m-2}}{1-2z}.
+\]
+In particular a changed word requires at least $4n$ steps, giving effective locality. For a finite word the deleted-edge list involves only finitely many pairs, so this observation also applies to an infinite change of the later bits. For $t\le3/8$ set $c=101/100$ and $z=ct$. Then $C_3(z)<6$, $\delta(z)<0.028$ and $c^8(1+\delta(z))^4<5/4$. The constant in (6) before $1/t$ is below $1000$ and $\ell^2c^{-\ell}<50000$. We obtain
+\[
+ t^{8r+100}\le\chi_{\rm after}-\chi_{\rm before}
+ \le 1000\cdot50000\,t^{-1}T(ct)^4
+ \le 10^{20} t^{8r+3}(5/4)^r.                                      \tag{9}
+\]
+
+\paragraph{Crossing at fixed degree.}
+Take the free product with $D=d-3$ free involutions. Equation (4) is equivalent to
+\[
+ (\chi_{L_S}-1)\frac{Dt}{1-(D-1)t}=1 .
+\]
+At $t=1/(d-1)$ the left side is at most one by the path bound. At $u=\min(3/8,1/(D+1))$ it exceeds one. For $D=1$ the first four tree spheres are intact, giving the lower bound $3u^2\sum_{j=0}^3(2u)^j=4725/4096$. For $D\ge2$ already $(3u+6u^2)D/2>1$. Both factors are in the range of (3) throughout this bracket.
+
+Allow all decisions from level $r_0$ onwards with $(8/5)^{r_0}>10^{20}(d-1)^{105}$. The following level contributes at least $2^r t^{8r+108}$, exceeding the upper bound in (9). Hence at each $t$ in the bracket the attainable susceptibilities fill the interval between the extremes. Their crossings are distinct by (5), and every coupling between the two crossings is attained by the same interval argument at the target. Extreme crossings are computable by strict bracketing using (3). Taking $r_0$ larger fixes any desired finite common ball. This completes part 2 of Theorem~\ref{main}. At degree four one may start at $r_0=344$ and at degree five at $r_0=408$ if no larger radius is required.
+
+\subsection{Varying the susceptibility at a fixed temperature}
+
+In a larger graph we may need to prescribe the susceptibility of one factor while it is still in its disordered phase. We collect the precise statement here.
+
+\begin{prop}\label{uniform}
+Fix $b\in\{3,5\}$ and a rational $a$ with $0<a<9/50$. There is a family of infinite connected simple bipartite marked Cayley graphs of degree $b$, indexed by binary decisions in finite levels $i\ge N$. The generator labels and their inverse pairings are common to the family. For every $a\le t\le9/50$ write $R_\omega(t)$ for the free susceptibility at $K=\atanh t$, including the root.
+\begin{enumerate}
+\item After any finite initial list of decisions, the possible values of $R_\omega(t)$ fill a closed interval. Its endpoints are given by completing with all zeros and all ones, respectively, independently of $t$. For $b=5$ the unrestricted maximum is attained by the regular tree.
+\item If the next decision is at level $i$, the two intervals obtained by fixing that decision overlap in an interval of length at least $c e^{-Ci}$, with $c,C>0$ depending only on $a,b$ and the chosen starting level $N$.
+\item The response is jointly continuous in $t$ and the decisions. Words shorter than $4i$ need only decisions below level $i$ for their return tests. Given a prefix, a computable $t$ and a computable target in its interval, a realizing completion can be computed.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Order the decisions by level, using a fixed computable order within each level. At degree five, a one omits a commutation. At degree three, a one retains a central coordinate. In both cases the response increases. Take any $N\ge1$ satisfying the appropriate inequality
+\[
+  2\big(3/(32/25)^4\big)^N>10^{11}a^{-5}\quad (b=5),\qquad
+  (8/5)^N>10^{20}a^{-105}\quad (b=3).
+\]
+At a split compare the largest response after a zero with the smallest after a one. All decisions at level $i+1$ are still available. Their combined gain, less the cost of the current decision, is bounded below by
+\[
+ \begin{cases}
+  2\cdot3^i t^{4i+8}-10^{11}t^{4i+3}(32/25)^{4i},&b=5,\\
+  2^i t^{8i+108}-10^{20}t^{8i+3}(5/4)^i,&b=3.
+ \end{cases}
+\]
+Indeed (8) and (9) bound individual changes uniformly over all other choices. In each row the ratio of the subtracted term to the first is uniformly below one at $N$. It decreases by a factor $(32/25)^4/3$ or $5/8$ at each subsequent level. Since $t\ge a$, the difference is at least $c e^{-Ci}$.
+
+A change at level $i$ needs at least $4i+4$ letters at degree five and at least $8i+4$ at degree three. The same cutoffs hold for simultaneous changes at that and later levels, as proved in Sections~\ref{six} and~\ref{small}. Word tests through length $2r+1$ determine an induced marked ball of radius $r$. The uniform tail in (3) therefore gives joint continuity and computable endpoint values at computable $t$. Apply the interval argument and the one-sided tests of Section~\ref{first} to the remaining decisions. This gives both attainment and the claimed effective choice, including the endpoints.
+\end{proof}
+
+\section{Reaching every sufficiently small positive coupling}\label{large}
+
+Set $y=1/t$ and take $d-3\le y\le d-1$ with $d$ large. For a degree-$b$ factor write
+\[
+           D_b=\frac{bt}{1+t}-1+\frac1\chi=\frac{C_b-\chi}{C_b\chi}.
+\]
+This measures the loss in (4) compared with $b$ free involutions. It is nonnegative by the path bound in the convergence range. We will reserve at most $d$ generators and fill unused degree with free involutions. By (4) the required total loss is
+\[
+             \frac{(d-1-y)t}{1+t}\in[0,2t].                          \tag{10}
+\]
+All estimates below are uniform for the indicated $y$ as $d\to\infty$. We follow the three scales of Blanchi~\cite[\S6]{blanchi}. The loss in (10) is additive across free factors, so we can build it in stages.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Choice of factor & Adjustment & Remaining gap\\
+\midrule
+Complete graph & Choose its size & $O(t^2)$\\
+Girth $j$, for $j=3,\ldots,24$ & Choose the number of copies & $O(t^j)$\\
+Toggle graph of Section~\ref{six} & Choose the commutations & Zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+We prove the estimates starting at the bottom of the table. At each step the smaller adjustments must span more than one gap in the next row up. Section~6.4 shows how to combine them within the degree budget.
+
+\subsection{The finest adjustments}
+Take the lamp graph of Section~\ref{six} with $m=\lfloor d^{9/10}\rfloor$, $b=m+1$, allowing all lengths $n\ge5$. Its initial loss is zero. At level $n$ put $L=4n+4$. The four marked toggles and the geodesics in between occur as a fixed subsequence after rotation. Overcounting both orientations gives
+\[
+           a_\ell\le 2\ell\binom{\ell}{L}b^{\ell-L}.
+\]
+In (6) the prefactor before $1/t$ is bounded independently of $d$ since $bt\to0$. Summing with $\sum_{j\ge0}\binom{j+L}L x^j=(1-x)^{-L-1}$ and differentiating twice gives
+\[
+ \chi_{\rm before}-\chi_{\rm after}
+ \le C(L+1)^2 t^{L-1}(1-bt)^{-L-3}.
+\]
+The following level contains at least $\tfrac12 m(m-1)^n$ decisions, each contributing at least $t^{L+4}$ by (5). The ratio of their combined lower bound to the displayed upper bound is at least
+\[
+ c_0\,\frac{m(m-1)^n t^5(1-bt)^{4n+7}}{(4n+5)^2}.
+\]
+At $n=5$ this tends to infinity as $d^{2/5}$ up to constant factors. Consecutive ratios of this lower estimate exceed two for large $d$, uniformly in $n$. Thus the lamp loss runs through an interval $[0,M]$. By the first level alone $M\ge c_1m^5 t^{24}$ since both susceptibilities are at most two and there are at least $\tfrac12 m(m-1)^4$ decisions. In particular $M/t^{24}\to\infty$.
+
+\subsection{Fixed graphs with many shortest cycles}
+For each fixed $j=3,\dots,24$ and any $B>0$ we need a fixed degree-$b$ Cayley graph of girth $j$ for which, at small $t$,
+\[
+                     B b t^j\le D_b\le C_j t^j.                      \tag{11}
+\]
+The upper constant may depend on the chosen graph. We give details of the construction from~\cite[\S6.2]{blanchi} and the Ising estimate.
+
+There are finite simple graphs of girth $j$ in which the number of $j$-cycles divided by the number of edges is arbitrarily large. On $v$ vertices use independent edges with probability $v^{-1+\alpha}$ where $1/(j-1)<\alpha<1/(j-2)$. The expected number of $j$-cycles is of order $v^{j\alpha}$, compared with $O(v^{1+\alpha})$ edges. Conditional on a given $j$-cycle, a shorter cycle sharing an edge needs an excursion of length $1\le k\le j-2$ outside the given cycle between two of its vertices. Its expected count is $O_j(v^{-1+k\alpha})=o(1)$ for each $k$. Delete every edge of every shorter cycle. The expected number of surviving $j$-cycles therefore still dominates any fixed multiple of the expected edge count, proving existence by subtraction.
+
+For each vertex introduce a free generator $x_i$. Take the subgroup marked by $x_i^{-1}x_k$ for both orientations of each edge $ik$. It has degree twice the number of edges. For a forest the edge generators, one per edge, freely generate, as seen by adjoining one root letter per component and solving along the tree. A reduced relation must therefore use the edges of a cycle. Every $j$-cycle gives a distinct nonbacktracking return of length $j$ by telescoping in cyclic order. This proves the claimed girth and permits arbitrarily many such returns per generator.
+
+The tree susceptibility counts all nonbacktracking walks. The simple-path bound misses at least all of these returns, so $C_b-\chi$ is at least their number times $t^j$. The expansion in Section~\ref{local} gives the reverse estimate $C_b-\chi=O_{b,j}(t^j)$. Now $D_b=(C_b-\chi)/(C_b\chi)$ and the denominator tends to one. Choosing more than $2Bb$ such returns proves (11).
+
+\subsection{The largest adjustment}
+Use the clique on $b+1$ vertices, marked by all nonidentity elements of the cyclic group. Uniformly for $0\le b\le4d/5$ we have
+\[
+                D_b=t\,\frac{(bt)^2}{1-bt}+O(t^2).                    \tag{12}
+\]
+Here $b=0$ denotes no factor. To check the uniform error, put $n=b+1$, $s=nK$, $u=1-s$. For large $d$, $u\ge1/10$. The spin sum squared in the exponent allows the usual Gaussian integral. Conditional on $x$ with density proportional to $e^{-x^2/2}\cosh(\sqrt K x)^n$, the spins are independent with mean $\tanh(\sqrt K x)$. Thus $\chi=1+b\,\mathbb E\tanh^2(\sqrt K x)$.
+
+Relative to the centred Gaussian of variance $1/u$ the tilt is $e^{-V}$ with
+\[
+ 0\le V=n(Kx^2/2-\log\cosh(\sqrt K x))\le C nK^2x^4,\qquad
+ |V-nK^2 x^4/12|\le C nK^3 |x|^6 .
+\]
+Taylor expansion on the unit interval and the polynomial bounds outside it justify these inequalities globally. Since $|e^{-V}-1+V|\le V^2/2$ and $nK$ is bounded, all the fixed Gaussian moments needed for these expansions are uniformly bounded. Dividing by the normalization and using the Gaussian covariance of $x^2$ and $x^4$, equal to $12/u^3$, gives
+\[
+ \mathbb E x^2=u^{-1}-nK^2u^{-3}+O(K^2),\qquad
+ \mathbb E x^4=3u^{-2}+O(K).
+\]
+Using $\tanh^2 z=z^2-2z^4/3+O(z^6)$ yields $\chi=u^{-1}-K u^{-3}+O(K^2)$, hence $1/\chi=u+K/u+O(K^2)$. Substituting $K=t+O(t^3)$ proves (12). The clique losses start at zero and end above $2t$, with consecutive differences of absolute value at most $C_2 t^2$ by (12) and the bounded derivative of $x^2/(1-x)$ on this range. Monotonicity of these steps is unnecessary.
+
+\subsection{Filling the gaps}
+Fix $\epsilon=1/400$. For $j=3,\ldots,24$ in increasing order choose one graph from (11) of degree $b_j$ with $B>4 C_{j-1}/\epsilon$, and record its constant $C_j$. These choices are fixed before $d$ grows. Reserve $\lfloor\epsilon d/b_j\rfloor$ copies of this graph, each replaceable by $b_j$ free involutions. A single step costs at most $C_j t^j$. All copies at level $j$ together contribute more than $C_{j-1} t^{j-1}$ for large $d$, since $dt\ge1$. The degree cost, including the clique and lamp factor, is at most
+\[
+             4d/5+22\epsilon d+\lfloor d^{9/10}\rfloor+1<d
+\]
+eventually. In particular we have spare involutions for a strict crossing.
+
+Work backwards from the open interval $(0,M)$. At $j=24$ its length exceeds a single step, so its translates by successive copy counts overlap strictly and fill a longer open interval starting at zero. Continue down to $j=3$. The resulting interval has length exceeding $C_2t^2$. Translating by the successive clique losses now covers $(0,2t]$. The zero target uses the regular tree. In the other cases at least one free involution ensures a strict crossing in (4). This proves (10) and part 3 of Theorem~\ref{main}. The bound on how large $d$ must be is existential.
+
+\paragraph{Finding the factors effectively.}
+For a computable target loss, search over clique sizes, copy counts and the finite simple graphs used in Section~6.2. After deleting isolated vertices, their vertex counts are bounded by the degree budget since each edge uses two generators. Keep at least one spare involution. Test strict inclusion of the residual loss between the two extreme lamp losses, also allowing the choice with no coarse adjustment whenever the total loss is strictly below $M$. The latter test includes a zero loss and the one-sided selection rule of Section~\ref{first} then works at the endpoint. One may require $b_j t<1$ for each auxiliary graph, as holds eventually for the fixed list. Normal forms and (3) make the strict tests semidecidable. Run these tests in parallel to increasing precision until one succeeds, then apply the interval algorithm to the toggle graph. All the chosen factors have decidable word problem. For a small computable $K$ with degree free, search for an integer $d$ satisfying $d-3<\coth K<d-1$. There is always a strict choice. For sufficiently small $K$ it is large enough for the proof. This search may use one extra generator. If the least admissible degree is supplied, the fixed-degree procedure works at that degree.
+
+
+\section{How much arithmetic freedom does an interval give?}\label{arith}
+
+The example (2) realizes a rational $K_c$. Within the very same interval, with the same radius of agreement with the tree, one can also arrange that $K_c$ and $e^{2K_c}$ satisfy no nonzero polynomial equation over $\Q$. In this case each number is transcendental. The stronger assertion below concerns polynomial relations across several different systems.
+
+\begin{cor}\label{cantor}
+Fix $d\ge4$ and $R\ge0$. Inside any nonempty open subinterval of the interval constructed in part 2 of Theorem~\ref{main}, there is a Cantor set of critical couplings with the following property. For any distinct $K_1,\ldots,K_m$ in the set the $2m$ numbers
+\[
+             K_1,e^{2K_1},\ldots,K_m,e^{2K_m}
+\]
+are algebraically independent over $\Q$. A sequence of binary choices specifies a point in the set. From its bits one can compute that point to any precision and decide the word problem of a graph realizing it. All these graphs share the same radius-$R$ ball.
+\end{cor}
+
+\begin{proof}
+For a nonzero polynomial $P$ with integer coefficients define
+\[
+       \Phi_P(x_1,\ldots,x_m)=P(x_1,e^{2x_1},\ldots,x_m,e^{2x_m}).
+\]
+In one variable this is a sum of exponentials with distinct exponents and polynomial coefficients. Divide by the fastest growing exponential and let $x$ tend to infinity. A nonzero leading polynomial cannot tend to zero. This argument works with real coefficients, so induction in the number of pairs shows that $\Phi_P$ cannot vanish identically. By analyticity it cannot vanish throughout any open box.
+
+We use the perfect-set selection principle of Mycielski~\cite[Theorem 1]{mycielski} in a form that also gives an algorithm. Start with a closed interval with rational endpoints and positive length inside the given open interval. Enumerate all nonzero integer polynomials in pairs of variables, recording how many pairs each uses. At stage $n$ choose two disjoint closed subintervals of positive length inside each current interval. Make each length at most $2^{-n}$. For the first $n$ polynomials, require that $\Phi_P$ stay away from zero on every ordered product of distinct new intervals of the appropriate arity.
+
+There are only finitely many requirements at a stage. Each can be met by shrinking the intervals concerned, since every open box contains a point where the function is nonzero. All previous requirements then persist. To implement the step, search over rational subintervals and precisions together, accepting when rational interval estimates of the exponentials and polynomial operations exclude zero throughout all required boxes. Continuity and further shrinking guarantee termination.
+
+The nested intervals along a branch determine a single number, computable from the branch. Distinct branches eventually lie in separate intervals, and each required polynomial is tested thereafter. The map from the binary sequence space to the resulting compact set is continuous and injective, hence a homeomorphism. The one-sided tests of Section~\ref{first} work with the resulting enclosures just as they do with a computable real. They determine every finite set of graph decisions needed to test a word. This proves the assertion.
+\end{proof}
+
+A prescription for a single value and this simultaneous selection serve different purposes. For instance, the branch with every choice zero supplies a computable transcendental critical coupling. The rational example lies outside every family selected by the corollary.
+
+\subsection{Why the simple cubic lattice is different}
+The six-regular tree and the cubic lattice each have six neighbours per site. In the cubic lattice, however, steps in two perpendicular directions commute, producing unit squares. Moreover a path can go around a site instead of passing through it. The separating vertices used in our magnetic criterion are absent.
+
+There is also a precise obstruction to prescribing the cubic neighbourhood. By Benjamini and Ellis~\cite[Proposition 11(i) and Fact 2]{be}, every connected graph with the cubic radius-three ball at every site is a quotient of the cubic lattice by a subgroup of its automorphism group. That group is a finite extension of $\Z^3$. Every subgroup has a finite-index subgroup contained in $\Z^3$ and hence is finitely generated. There are only countably many such subgroups, so these graphs cannot realize a nondegenerate interval. This obstruction concerns a cubic ball at \emph{every} site. It leaves open what can happen if the probability of observing a cubic ball at a sampled site tends to one. The argument gives neither a value nor an arithmetic classification of $K_c(\Z^3)$.
+
+
+\appendix
+\section{An alternative proof of the covering bound}\label{twosheet}
+
+Here we give a proof of (5) using two copies of the spin system. This route applies when the marked cover comes from a group quotient with kernel residually a finite $2$-group. That is, every finite list of nonidentity kernel elements survives simultaneously in a finite $2$-group image. The toggles of Section~\ref{six} have this property by the truncated algebra argument there. The single changes of Section~\ref{small} are double covers. The general switching proof in Section~\ref{local} needs neither restriction.
+
+\paragraph{The finite two-sheet comparison.}
+We show that the sum of correlations from one lift of a vertex to both lifts of another is at least the base correlation, a special case of Watanabe~\cite[Theorem 6.7]{watanabe}. Write $L$ for the length of the walk in (5).
+
+Label the two spins over $i$ by $\sigma_i^\pm$ and put
+\[
+ s_i=(\sigma_i^++\sigma_i^-)/2,\qquad
+ d_i=(\sigma_i^+-\sigma_i^-)/2,\qquad U=\{i:s_i\ne0\}.
+\]
+Exactly one variable at each vertex is a sign, the other zero. Conditional on $U$, the two sign systems are independent and spin-flip symmetric. On $U$ the coupling is $2K$. On its complement it is $2K\varepsilon_{ij}$ with $\varepsilon_{ij}=-1$ for a crossed edge and $+1$ otherwise. The sum over the target fibre is $2\langle s_xs_y\rangle$.
+
+For two disjoint copies the weight of $U$ is $Z_+(U)Z_+(U^c)$, where $Z_+$ denotes the induced ferromagnetic partition sum at $2K$. This weight is log-supermodular, as in the two-copy argument of Lebowitz~\cite[pp.~89--90]{lebowitz}. Indeed, include isolated vertices outside each induced set. Mixed bond derivatives of $\log Z$ are nonnegative by Griffiths' second inequality. Hence adding a bond has increasing increments, which proves supermodularity on edge sets. Passing to induced vertex sets preserves intersections and can add edges at unions, which only increases $Z$. Removing the isolated vertices subtracts a modular term from $\log Z$. Taking complements and multiplying the weights preserves the lattice inequality.
+
+Twisting the two copies multiplies this weight by $Z_\varepsilon(U^c)/Z_+(U^c)$. This ratio increases with $U$. To see why, expand each bond as
+\[
+ e^{-2K}\left(1+(e^{4K}-1)\mathbf1_{\{\sigma_i=\varepsilon_{ij}\sigma_j\}}\right).
+\]
+For a set of open edges there are two signs per connected component if the product of signs on every open cycle is positive, and no assignments otherwise. The ratio is precisely the probability of this decreasing event under the ferromagnetic random-cluster law with cluster weight two. Removing edges is equivalent to conditioning them closed, apart from isolated vertices. The Fortuin--Kasteleyn--Ginibre (FKG) inequality~\cite[Proposition 1]{fkg} gives positive correlation of decreasing events. Conditioning these edges to be closed therefore increases the probability that all open cycles have positive sign product. Its lattice condition follows from supermodularity of the number of components, equivalently submodularity of the graphic rank.
+
+The conditional expectation of $s_xs_y$ is the ferromagnetic correlation on $U$, extended by zero when a site is absent. It increases with $U$ by Griffiths. Applying FKG a second time, now to the untwisted weights of $U$, shows that the tilt increases its expectation. For two disjoint copies $2\langle s_xs_y\rangle=\tau_{xy}$.
+
+
+\paragraph{From two sheets to an infinite cover.}
+Fix a finite connected rooted subgraph $W\subset Y$ containing the witness walk. For each vertex $v$ let $g_v$ be its spanning-tree path label evaluated in $X$. Edge $(v,s,u)$ acts on the fibre by right multiplication by $g_v s g_u^{-1}$. These elements lie in the kernel. They generate a subgroup $J$, and the rooted component above $W$ identifies with $J\times W$ by $(j,v)\mapsto jg_v$. Indeed the tree edges have trivial multipliers and each multiplier is realized by a based loop.
+
+Replace $J$ by finite $2$-group images preserving every nontrivial based loop product of length at most $i$. The resulting covers converge locally to this component, since any new identification or adjacency in a radius-$r$ ball would give such a loop of length at most $2r+1$. A chain of subgroups of index two in the finite image gives a tower of double covers by using right cosets $J'g$ at each subgroup $J'$, with edge action $J'g\mapsto J'g a_e$ for multiplier $a_e$. Iterate the fibre comparison on all fibres except the root fibre. In that fibre the diagonal contributes one and for $i\ge L$ another vertex contributes at least $t^L$ by keeping just a simple path in the witness walk. Apply (3) and exhaust $Y$ by $W$. Every fixed finite path in $X$ eventually projects into $W$, so these components exhaust $X$. This proves (5).
+
+\section*{Scope of the Lean proofs}
+The accompanying Lean files~\cite{lean} check the strict overlap argument, the series remainder and rational interval test for (2), and the passage from bounds on a family of susceptibilities to a solution of (4). They also check the amplification step in the magnetic criterion, parts of the two-sheet comparison, the two limits in (5) given the ball estimates, the propagation of field errors in (6), and the passage from the radial recurrence and counting bounds to the upper bound in (8). For (5) the formalized steps concern the alternative proof in Appendix~\ref{twosheet}. The switching argument, graph constructions, spin identities and counts of new returns are proved in the text. Proposition~\ref{uniform}, Corollary~\ref{cantor} and the results for small and large degrees have no complete formalization. The companion gives the hypotheses for each checked statement.
+
+\paragraph{Authorship and use of AI.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{dct} H. Duminil-Copin and V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model.
+\emph{Commun. Math. Phys.} \textbf{343} (2016), 725--745. \href{https://doi.org/10.1007/s00220-015-2480-z}{doi:10.1007/s00220-015-2480-z}. \arx{1502.03050}. Correction, \emph{Commun. Math. Phys.} \textbf{359} (2018), 821--822. \href{https://doi.org/10.1007/s00220-018-3118-8}{doi:10.1007/s00220-018-3118-8}.
+\bibitem{pp} R. Pemantle and Y. Peres. The critical Ising model on trees, concave recursions and nonlinear capacity. \emph{Ann. Probab.} \textbf{38} (2010), 184--206. \href{https://doi.org/10.1214/09-AOP482}{doi:10.1214/09-AOP482}. \arx{math/0503137}.
+\bibitem{kp} M. Kassabov and I. Pak.
+Monotone parameters on Cayley graphs of finitely generated groups.
+\emph{Groups Geom. Dyn.} \textbf{20} (2026), 1493--1521.
+\href{https://doi.org/10.4171/GGD/1010}{doi:10.4171/GGD/1010}.
+\bibitem{blanchi} L. Blanchi.
+Percolation thresholds and phase diagrams of Cayley graphs.
+\href{https://hexagonmath.org/2612.10514v1}{Hexagon 2612.10514v1} (2026).
+\bibitem{actions} L. Blanchi. Percolation statistics and regular actions on Cayley graphs. \href{https://hexagonmath.org/2612.10524v1}{Hexagon 2612.10524v1} (2026).
+\bibitem{gks} D. G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+\bibitem{skz} A. Saade, F. Krzakala and L. Zdeborov\'a. Spectral bounds for the Ising ferromagnet on an arbitrary given graph. \emph{J. Stat. Mech.} (2017), 053403. \href{https://doi.org/10.1088/1742-5468/aa6f1e}{doi:10.1088/1742-5468/aa6f1e}. \arx{1609.08269}.
+\bibitem{lebowitz} J. L. Lebowitz.
+GHS and other inequalities.
+\emph{Commun. Math. Phys.} \textbf{35} (1974), 87--92.
+\href{https://doi.org/10.1007/BF01646608}{doi:10.1007/BF01646608}.
+\bibitem{ghs} R. B. Griffiths, C. A. Hurst and S. Sherman.
+Concavity of magnetization of an Ising ferromagnet in a positive external field.
+\emph{J. Math. Phys.} \textbf{11} (1970), 790--795.
+\href{https://doi.org/10.1063/1.1665211}{doi:10.1063/1.1665211}.
+\bibitem{thesis} I. Koz\'akov\'a.
+\emph{Percolation and Ising Model on Graphs with Tree-like Structure}.
+PhD dissertation, Vanderbilt University, 2008.
+\href{https://ir.vanderbilt.edu/items/e834fd3b-c31b-4ef9-b20a-50d268d49a92}{Vanderbilt repository}.
+\bibitem{watanabe} Y. Watanabe.
+A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model. \arx{2612.02542v1} (2026).
+\bibitem{fkg} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre.
+Correlation inequalities on some partially ordered sets.
+\emph{Commun. Math. Phys.} \textbf{22} (1971), 89--103. \href{https://doi.org/10.1007/BF01651330}{doi:10.1007/BF01651330}.
+\bibitem{lss} J. Liu, A. Sinclair and P. Srivastava.
+Fisher zeros and correlation decay in the Ising model. \emph{J. Math. Phys.} \textbf{60} (2019), 103304. \href{https://doi.org/10.1063/1.5082552}{doi:10.1063/1.5082552}. \arx{1807.06577v2}.
+\bibitem{speed} L. Blanchi. The joint range of Cheeger constants and random walk speeds on Cayley graphs. \href{https://hexagonmath.org/2612.03720v1}{Hexagon 2612.03720v1} (2026).
+\bibitem{bf} F. Berlai and M. Ferov. Residual properties of graph products of groups. \emph{J. Group Theory} \textbf{19} (2016), 217--231. \href{https://doi.org/10.1515/jgth-2015-0040}{doi:10.1515/jgth-2015-0040}. \arx{1505.05001v2}.
+\bibitem{ez} A. Erschler and T. Zheng.
+Isoperimetric inequalities, shapes of F{\o}lner sets and groups with Shalom's property $H_{\rm FD}$.
+\emph{Ann. Inst. Fourier} \textbf{70} (2020), 1363--1402.
+\href{https://doi.org/10.5802/aif.3360}{doi:10.5802/aif.3360}.
+\bibitem{mycielski} J. Mycielski.
+Independent sets in topological algebras.
+\emph{Fund. Math.} \textbf{55} (1964), 139--147.
+\href{https://doi.org/10.4064/fm-55-2-139-147}{doi:10.4064/fm-55-2-139-147}.
+\bibitem{be} I. Benjamini and D. Ellis.
+On the structure of graphs which are locally indistinguishable from a lattice.
+\emph{Forum Math. Sigma} \textbf{4} (2016), e31. \href{https://doi.org/10.1017/fms.2016.30}{doi:10.1017/fms.2016.30}.
+\bibitem{lean} K. H\"ubner. \emph{Prescribing the Ising critical coupling on Cayley graphs}. Lean companion, version 1.0.0, 29 December 2026. Lean 4.29.0. \href{https://github.com/huebner21/ising-cayley-intervals/tree/0afdd5f601c5bc753736973bf65cf9f76e208c80/Lean}{Proofs and scope} and \href{https://github.com/huebner21/ising-cayley-intervals/tree/0afdd5f601c5bc753736973bf65cf9f76e208c80/Checks}{finite checks and logs}, commit \texttt{0afdd5f601}.
+\end{thebibliography}
+\end{document}
